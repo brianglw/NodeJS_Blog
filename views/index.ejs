@@ -1,0 +1,50 @@
+<html lang="en">
+<head>
+    <title>Blog</title>
+    <link rel="shortcut icon" type="image/x-icon" href="../public/logo/logo.ico">
+    <link rel="stylesheet" href="/styles/index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+</head>
+<body>    
+    <%- include('./partials/header.ejs') %>
+
+    <div class="body">
+        <% if (!locals.blog) { %>
+            <div class="entry">
+                <div>Another day...</div>
+                <p>Today me and the boys...</p>        
+            </div>
+        <% } else { %>
+            <% blog.forEach(entry => { %>
+                <div class="entry">
+                    <i class="entry-title"><%= entry.title %></i>
+                    <p class="entry-date"><%= entry.date %></p>
+                    <p class="entry-content"><%= entry.content %></p>
+                    <div class="entry-input">
+
+                        <form action="/edit" method="post" >
+                            <label for="id"></label>
+                            <input class="camo" name="id" value="<%= entry.id %>">
+                            <button type="submit" class="entry-edit">
+                                <span class='fas fa-pen'></span>
+                            </button>
+                        </form>
+                        <form action="/delete" method="post" >
+                            <label for="delete"></label>
+                            <input class="camo" name="delete" value="<%= entry.id %>">
+                            <button type="submit" value="Delete" class="entry-delete">
+                                <span class="fas fa-trash"></span>
+                            </button>
+                        </form>  
+                    </div>
+                </div>          
+            <%}) %>
+        <%}%>
+    </div>
+        <!-- STEP 2: Add a footer with dates here
+                //Formatted should be like <Date> © <Name>, All Rights Reserved
+                //Use CSS to position it at the bottom right corner
+                    -->
+    <%- include("./partials/footer.ejs") %>
+</body>
+</html>
